@@ -31,7 +31,7 @@ eval "$make_filelists"
 stump=${logbase%%-*}  # Remove run/segment bit from the name. Same as stump=$(echo "$logbase" | cut -d- -f1)
 stump=${stump}.root   # Restore .root
 
-root_line="Fun4All_Combining.C(${nevents},\"${outdir}\",\"${stump}\",${neventsper},${startseg},\"${dbtag}\",\"infile.list\",\"${histdir}\")"
+root_line="Fun4All_Combining.C(${nevents},\"${outdir}\",\"${stump}\",${neventsper},${startseg},\"${dbtag}\",\"infile.list\")"
 full_command="root.exe -q -b '${root_line}'"
 
 echo Sourcing ${SPHENIXPROD_SCRIPT_PATH}/common_runscript_exec.sh
