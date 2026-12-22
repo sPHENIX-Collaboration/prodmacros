@@ -1,0 +1,22 @@
+sphnxprod03:
+  defaultlocations:
+    prodbase:   /sphenix/u/sphnxpro/Production2026/sphenixprod
+    configbase: /sphenix/u/sphnxpro/Production2026/run3pp_tracking_ana561_2025p013_v001_ext/thisProd/rules
+    submitdir:  /sphenix/data/data02/sphnxpro/production/run3pp/submission/{batch_name}
+
+  # Event combining
+  ana561_STREAMING_EVENT_run3pp:
+    config: run3pp_tracking_physics_ana561_2025p013_v001_ext.yaml
+    runlist: /sphenix/u/sphnxpro/Production2026/run3pp_tracking_ana561_2025p013_v001_ext/thisProd/runlist
+    jobprio: 100
+    submit: on
+    dstspider: on
+    histspider: on
+
+  ana561_COMBINED_run3pp:
+    config: run3pp_tracking_physics_ana561_2025p013_v001_ext.yaml
+    runlist: /sphenix/u/sphnxpro/Production2026/run3pp_tracking_ana561_2025p013_v001_ext/thisProd/runlist
+    jobprio: 95
+    submit: on
+    dstspider: on
+    histspider: on

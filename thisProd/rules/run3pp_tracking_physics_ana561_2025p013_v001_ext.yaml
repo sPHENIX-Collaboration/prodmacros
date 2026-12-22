@@ -1,0 +1,103 @@
+#______________________________________________________________________________________________________________________
+ana561_STREAMING_EVENT_run3pp:
+  params:
+    dsttype:     DST_STREAMING_EVENT
+    period:      run3pp
+    physicsmode: physics
+    dataset:     run3pp
+    build:        ana.561
+    dbtag:        2025p013
+    version:      001
+
+  input:
+    min_run_time:   300
+    min_run_events: 100000
+    combine_seg0_only: false
+
+  job:
+    script:                 run_parallel_streams.sh
+    log:                   '{condor}/{logbase}.condor'
+    neventsper:             10000
+    payload:                [../streaming_code/*]
+    request_memory:         2.5GB, 3.9GB, 8GB, 25GB
+    request_xferslots:     '3'
+    batch_name:            '{rule_name}_{outtriplet}'
+    priority:              '90'
+
+#______________________________________________________________________________________________________________________
+ana561_COMBINED_run3pp:
+  params:
+    dsttype:     DST_COMBINED
+    period:      run3pp
+    physicsmode: physics
+    dataset:     run3pp
+    build:        ana.581
+    dbtag:        2026p005
+    version:      001
+
+  input:
+    intriplet:   ana561_2025p013_v001
+
+  job:
+    script:                 run_combining.sh
+    log:                   '{condor}/{logbase}.condor'
+    neventsper:             1000
+    payload:                [../tracking_code/*]
+    request_memory:         3GB, 5GB
+    request_xferslots:     '7'
+    request_cpus:          '1'
+    batch_name:            '{rule_name}_{outtriplet}'
+    priority:              '80'
+    rungroup_size:         1
+
+#______________________________________________________________________________________________________________________
+ana561_TRKR_POLYSEED_COMBINED_run3pp:
+  params:
+    dsttype:     DST_TRKR_SEED
+    period:      run3pp
+    physicsmode: physics
+    dataset:     run3pp
+    build:        ana.581
+    dbtag:        2026p005
+    version:      001
+
+  input:
+    intriplet:   ana581_2026p005_v001
+    inputmode:   combined4polyseed
+
+  job:
+    script:                 run_polyseed_combined.sh
+    log:                   '{condor}/{logbase}.condor'
+    neventsper:             1000
+    payload:                [../tracking_code/*]
+    request_memory:         3.2 GB, 6GB
+    request_cpus:          '1'
+    batch_name:            '{rule_name}_{outtriplet}'
+    priority:              '30'
+    rungroup_size:         1
+
+
+#______________________________________________________________________________________________________________________
+ana561_TRKR_TRACKS_run3pp:
+  params:
+    dsttype:     DST_TRKR_TRACKS
+    period:      run3pp
+    physicsmode: physics
+    dataset:     run3pp
+    build:        ana.581
+    dbtag:        2026p005
+    version:      001
+
+  input:
+    intriplet:   ana581_2026p005_v001
+
+  job:
+    script:                 run_jobC.sh
+    log:                   '{condor}/{logbase}.condor'
+    neventsper:             1000
+    payload:                [../tracking_code/*]
+    request_memory:         2.3GB, 3GB
+    request_cpus:          '1'
+    batch_name:            '{rule_name}_{outtriplet}'
+    priority:              '30'
+    rungroup_size:         1
