@@ -1,0 +1,33 @@
+################################# Prod03 #######################################
+### Standard full production
+sphnxprod02:
+  defaultlocations:
+    prodbase:   /sphenix/u/sphnxpro/Production2026/sphenixprod
+    configbase: /sphenix/u/sphnxpro/Production2026/run3oo_tracking_ana591_2026p007_v001/thisProd/rules
+    submitdir:  /sphenix/data/data02/sphnxpro/production/run3oo/submission/{batch_name}
+
+  # Event combining
+#  ana591_STREAMING_EVENT_run3oo:
+#    config: run3oo_tracking_physics_ana591_2026p007_v001.yaml
+#    runlist: /sphenix/u/sphnxpro/Production2026/run3oo_tracking_ana591_2026p007_v001/thisProd/runlist
+#    jobprio: 90
+#    submit: on
+#    dstspider: on
+
+  # Combined polyseeding
+  ana591_TRKR_POLYSEED_COMBINED_run3oo:
+    config: run3oo_tracking_physics_ana591_2026p007_v001.yaml
+    runlist: /sphenix/u/sphnxpro/Production2026/run3oo_tracking_ana591_2026p007_v001/thisProd/runlist
+    jobprio: 90
+    submit: on
+    dstspider: on
+
+###############################################################################
+
+  # Track building from combined-polyseed output
+#  ana591_TRKR_TRACKS_run3oo:
+#    config: run3oo_tracking_physics_ana591_2026p007_v001.yaml
+#    runlist: /sphenix/u/sphnxpro/Production2026/run3oo_tracking_ana591_2026p007_v001/thisProd/runlist
+#    jobprio: 60
+#    submit: on
+#    dstspider: on
