@@ -113,9 +113,7 @@ void Fun4All_JobC(
    */
   G4TPC::REJECT_LASER_EVENTS = true;
   TRACKING::streaming_mode = true;
-  // tighter silicon-TPC matching windows (macros PR 1456): fewer unrelated silicon candidates per TPC seed, so fewer fits
-  // with macros PR 1457 and coresoftware PR 4622, silicon seeds with fewer than three MVTX clusters keep the default windows
-  G4TRACKING::tight_si_tpc_match_windows = true;
+  
   TrackingInit();
 
   // reject laser events if G4TPC::REJECT_LASER_EVENTS is true
