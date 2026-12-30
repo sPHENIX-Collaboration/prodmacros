@@ -41,6 +41,7 @@
 #include <trackingdiagnostics/TrackResiduals.h>
 
 #include <tpcconditions/TpcConditionsReco.h>
+#include <tpcconditions/TpcHitPruner.h>
 
 #include <tpctrackreco/TpcCrossingFinder.h>
 #include <tpctrackreco/TpcPolyClusterTrkrClusterConverter.h>
@@ -197,6 +198,11 @@ void Fun4All_PolySeeding_Combined(
       Tpc_HitUnpacking(ebdcname.str());
     }
   }
+
+  auto *pruner = new TpcHitPruner();
+  pruner->set_save_occupancy(true);
+  se->registerSubsystem(pruner);
+  
   Micromegas_HitUnpacking();
 
   //==============================================================
