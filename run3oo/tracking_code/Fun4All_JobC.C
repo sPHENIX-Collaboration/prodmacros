@@ -121,6 +121,7 @@ void Fun4All_JobC(
   Tracking_Reco_Vertex_run2pp("TRKR_CLUSTER_SEED");
 
   auto *tpcsiliconqa = new TpcSiliconQA;
+  tpcsiliconqa->setEventPrescale(10);
   se->registerSubsystem(tpcsiliconqa);
 
   se->registerSubsystem(new TrackFittingQA);
