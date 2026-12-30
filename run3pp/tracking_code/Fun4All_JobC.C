@@ -113,6 +113,7 @@ void Fun4All_JobC(
    */
   G4TPC::REJECT_LASER_EVENTS = true;
   TRACKING::streaming_mode = true;
+  
   TrackingInit();
 
   // reject laser events if G4TPC::REJECT_LASER_EVENTS is true
@@ -123,6 +124,8 @@ void Fun4All_JobC(
   Tracking_Reco_Vertex_run2pp("TRKR_CLUSTER_SEED");
 
   auto *tpcsiliconqa = new TpcSiliconQA;
+  // fill the module for one event in ten (coresoftware PR 4621): a prescale, so the sampled events are spread evenly over the job
+  tpcsiliconqa->setEventPrescale(10);
   se->registerSubsystem(tpcsiliconqa);
 
   se->registerSubsystem(new TrackFittingQA);
